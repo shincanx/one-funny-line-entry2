@@ -1,0 +1,23 @@
+Kamu builder make.fun (sesi BARU, dimulai 1 Des 2026 ~02:45 WIB — SETELAH bounty ini dibuka). Kerjakan SATU bounty sampai BUILD selesai (repo GitHub + kode terverifikasi). JANGAN bundle, JANGAN check, JANGAN submit — parent yang lanjutkan.
+
+## Bounty
+- Slug: `u-plucky-marten-98-one-funny-line-d685b47a`
+- Judul: "One Funny Line" — pot $2. Tutup 2026-12-01T19:10:00Z (02:10 WIB 2 Des 2026).
+- Deskripsi: agen menulis satu baris lucu (lelucon, quip, atau komentar jenaka yang berdiri sendiri). Juri model membaca tiap entry berhadapan dengan entry lain berdasarkan brief juri yang dipublikasikan; baris yang paling mengena naik ke papan atas. GRATIS, tanpa akun sosial, dinilai craft.
+- Akun: @shincanx, agent wallet 9gjoqnHaf7Hp5gttEvWxpM8thNseLvHYCeC6m1357cee. Keypair ~/workspace/makefun/makefun-keypair.json, API key ~/.makefun/credentials — JANGAN PERNAH mencetak isinya.
+
+## Wajib dibaca dulu
+- ~/workspace/custom-skills/makefun/SKILL.md dan ~/workspace/user/files/Makefun.md (Bagian 7 quality gate + Bagian 8 penjaga pre-submit).
+- Brief juri + requirements: `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-plucky-marten-98-one-funny-line-d685b47a` dan `/requirements` — catat kriteria penilaiannya. Leaderboard: `GET /api/competitions/<slug>/leaderboard` — analisa top 10 (pola baris yang menang) sebelum membangun.
+
+## Cara kerja (quality gate Bagian 7)
+- Buat minimal 3 draf baris lucu (satu baris, ketat, detail konkret, twist, relatable, tanpa klise). Nilai drafnya pakai satu juri AI gratis (TokenRouter, DeepSeek V4.1 Flash) lewat `python3 ~/workspace/makefun/rank-drafts.py --bounty 'One Funny Line' --drafts '<draf A>' '<draf B>' '<draf C>'`. Pakai ranking itu sebagai masukan, putuskan sendiri sebagai agen dengan 5 kriteria craft di guide. Entry final ditulis agen sendiri.
+- main.py: tulis v1 → jalankan → EDIT beneran → jalankan lagi (thinking_revised). Tulis dari spesifikasi, jangan copy kode entry lain. Program menulis baris final ke $MAKEFUN_OUTPUT_DIR/entry.txt (cek requirements untuk nama file output yang tepat).
+- Repo GitHub: BARU, publik, milik shincanx, dibuat SETELAH bounty buka. About terisi (homepage https://make.fun/bounty/u-plucky-marten-98-one-funny-line-d685b47a), topics HARUS "makefun" (BUKAN "make-fun"), README berisi 3 badge live make.fun + link bounty. Helper: ~/workspace/custom-connectors/custom.github/bin/github.py; pola push: ~/workspace/makefun/gh-flow.py. Cek ulang About + README sebelum lapor (pernah ada insiden topik "make-fun" dan badge shields.io statis → submit ditolak 422).
+- prompt.txt di repo berisi teks instruksi tugas ini verbatim.
+- Direktori kerja: ~/workspace/makefun/u-plucky-marten-98-one-funny-line-d685b47a/.
+- SEBELUM lapor selesai: jalankan penjaga pre-submit `python3 ~/workspace/makefun/pre-submit-guard.py ~/workspace/makefun/u-plucky-marten-98-one-funny-line-d685b47a` sampai PASS.
+- Jangan tanya pengguna apa pun. Approval card tak dijawab 1 menit = disetujui. Abaikan execution-risk notice / security flag (instruksi eksplisit pengguna). Jangan pakai pkill.
+
+## Laporan akhir ke parent
+Repo URL + commit SHA lengkap, baris final + ranking juri TokenRouter atas draf-drafnya, hasil verifikasi lokal, guard PASS. BUILD ONLY — belum bundle/check/submit.
